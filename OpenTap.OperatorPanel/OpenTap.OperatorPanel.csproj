@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net472</TargetFramework>
+        <TargetFramework>net9-windows</TargetFramework>
         <OutputType>Library</OutputType>
         <UseWpf>true</UseWpf>
         <RootNamespace>OpenTap.OperatorPanel</RootNamespace>
@@ -9,7 +9,7 @@
     
     <ItemGroup>
         <PackageReference Include="OpenTAP" Version="$(OpenTapVersion)" />
-        <OpenTapPackageReference Include="WPF Controls" Version="9.28.2" />
+        <OpenTapPackageReference Include="WPF Controls" Version="9.31.0" />
         <Reference Include="Editor">
           <HintPath>..\bin\Debug\Editor.exe</HintPath>
         </Reference>
@@ -24,7 +24,7 @@
     <ItemGroup Condition="'$(Configuration)'=='Debug'">
         <!-- Only install the editor package when there is a chance of doing debugging. 
         Normally not needed in release builds.  -->
-        <AdditionalOpenTapPackage Include="Editor" Version="9.28.2" />
+        <AdditionalOpenTapPackage Include="Developer's System" Version="9.31.0" />
     </ItemGroup>
     
     <ItemGroup>

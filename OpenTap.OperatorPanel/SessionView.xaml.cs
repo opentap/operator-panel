@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using Keysight.Ccl.Wsl.UI;
 using Keysight.OpenTap.Gui;
 using Keysight.OpenTap.Wpf;
@@ -50,9 +51,19 @@ namespace PluginDevelopment.Gui.OperatorPanel
         void DutIdEntered_OnClick(object sender, RoutedEventArgs e)
         {
             ViewModel.DutIdEntered();
-            var parent = this.TryFindParent<StackPanel>();
+            var parent = FindParent<StackPanel>(this);
             parent?.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
             parent?.FindVisualChild<TextBox>()?.SelectAll();
+        }
+        
+        private static T FindParent<T>(DependencyObject child) where T : DependencyObject
+        {
+            DependencyObject parent = VisualTreeHelper.GetParent(child);
+            while (parent != null && !(parent is T))
+            {
+                parent = VisualTreeHelper.GetParent(parent);
+            }
+            return parent as T;
         }
         void DutEnter_VisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
